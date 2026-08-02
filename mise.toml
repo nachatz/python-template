@@ -1,0 +1,4 @@
+[tools]
+python = "3.10"
+just = "latest"
+uv = "latest"

@@ -1,0 +1,4 @@
+doublestar: true
+exclude:
+  - .venv/**
+  - .git/**

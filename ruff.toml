@@ -1,0 +1,11 @@
+line-length = 150
+
+[lint.isort]
+force-single-line = true
+section-order = [
+    "future",
+    "standard-library",
+    "third-party",
+    "first-party",
+    "local-folder",
+]

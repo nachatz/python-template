@@ -1,0 +1,5 @@
+wrap = "keep"
+number = true
+exclude = [
+    ".venv/**",
+]
