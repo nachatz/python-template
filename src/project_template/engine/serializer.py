@@ -6,7 +6,10 @@ Sample utility functions for serializing a API response to a pydantic model
 """
 
 import json
+import sys
+
 import requests
+
 from project_template.models import PostModel
 
 
@@ -48,4 +51,4 @@ class Serializer:
             post (PostModel): The PostModel object to pretty-print.
         """
 
-        print(json.dumps(post.model_dump(), indent=4))
+        sys.stdout.write(json.dumps(post.model_dump(), indent=4) + "\n")

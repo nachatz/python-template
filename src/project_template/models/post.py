@@ -22,7 +22,7 @@ class PostModel(BaseModel):
     """
 
     # Mixed case used since this is serialized directly from json
-    userId: int  # noqa: N815
+    userId: int
     id: int
     title: str
     body: str
