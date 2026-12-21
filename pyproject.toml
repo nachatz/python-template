@@ -1,32 +1,25 @@
 [project]
-name = "project_template"
-version = "1.0.0"
-description = "Template for Python applications"
-authors = [{ name = "Nikolas Achatz", email = "nik@example.com" }]
+name = "project-template"
+version = "0.1.0"
+description = "A starting point for Python projects."
+authors = [{ name = "Your Name" }]
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.13,<3.14"
 dependencies = [
-    "pydantic>=2.3",
-    "requests>=2.31.0",
-    "setuptools>=58.0.0",
+    "pydantic==2.14.4",
+    "requests==2.34.2",
 ]
-
-[tool.uv]
-package = true
 
 [dependency-groups]
 dev = [
-    "black",
-    "coverage",
-    "mypy",
-    "pytest",
-    "pytest-cov",
-    "pytest-mock",
-    "prospector",
-    "types-requests",
+    "mdformat==1.0.0",
+    "mypy==2.4.0",
+    "pytest==9.1.1",
+    "pytest-cov==7.1.0",
+    "pytest-mock==3.17.0",
+    "ruff==0.17.1",
+    "types-requests==2.33.0.20261030",
 ]
 
-[tool.setuptools.packages.find]
-include = ["overlay*"]
- 
-
+[tool.uv]
+package = false
