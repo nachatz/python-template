@@ -1,8 +1,3 @@
-"""
-Post models
-~~~~~~~~~~~~~~~~~~~~~
-"""
-
 from pydantic import BaseModel
 
 

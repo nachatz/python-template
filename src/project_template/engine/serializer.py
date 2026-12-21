@@ -1,10 +1,3 @@
-"""
-Serializer
-~~~~~~~~~~~~~~~~~~~~~
-
-Sample utility functions for serializing a API response to a pydantic model
-"""
-
 import json
 import sys
 
