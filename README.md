@@ -21,7 +21,7 @@ Without [mise](https://mise.jdx.dev/), install Python 3.15, uv, just and yamlfmt
 To start a new project from the template:
 
 1. Rename `project_template/` and the `name` in [`pyproject.toml`](pyproject.toml).
-2. Replace the example code in `engine/`, `models/` and `cmd/fetch_post.py`, and its tests in `tests/unit/`.
+2. Replace the example code in `engine/`, `models/`, `common/config.py` and `cmd/fetch_post.py`, and its tests in `tests/unit/`.
 3. Change the owner in [`.github/CODEOWNERS`](.github/CODEOWNERS) and the author in `pyproject.toml` to yours.
 4. Add dependencies with `uv add <package> --bounds exact`, and dev tools with `uv add --dev <package> --bounds exact`.
 
@@ -33,6 +33,8 @@ ______________________________________________________________________
 
 ```
 project_template/        the package: run as an app (package = false), imported from the repo root
+├── common/
+│   └── config.py        pydantic settings: Settings() nests one group per env prefix (SerializerSettings: SERIALIZER_*)
 ├── engine/              Serializer: fetch a post, update it, print it (example code)
 └── models/              PostModel: a pydantic model (example code)
 tests/

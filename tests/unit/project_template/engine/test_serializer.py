@@ -3,6 +3,7 @@ import json
 import pytest
 from pytest_mock import MockerFixture
 
+from project_template.common.config import settings
 from project_template.engine import Serializer
 from project_template.models import PostModel
 
@@ -19,7 +20,7 @@ class TestMakeRequest:
         get.return_value.json.return_value = post.model_dump()
 
         assert Serializer.make_request() == post
-        get.assert_called_once_with(Serializer.api_url, timeout=15)
+        get.assert_called_once_with(settings.serializer.api_url, timeout=settings.serializer.timeout_s)
 
 
 class TestPrettyPrint:

@@ -3,17 +3,12 @@ import sys
 
 import requests
 
+from project_template.common.config import settings
 from project_template.models import PostModel
 
 
 class Serializer:
-    """A class for serializing API responses to pydantic models.
-
-    Attributes:
-        api_url (str): The URL of the API endpoint.
-    """
-
-    api_url: str = "https://jsonplaceholder.typicode.com/posts/1"
+    """A class for serializing API responses to pydantic models, from the API in `settings.serializer`."""
 
     @staticmethod
     def update_post(*, post: PostModel) -> None:
@@ -34,7 +29,7 @@ class Serializer:
             PostModel: A PostModel object created from the API response.
         """
 
-        return PostModel(**requests.get(Serializer.api_url, timeout=15).json())
+        return PostModel(**requests.get(settings.serializer.api_url, timeout=settings.serializer.timeout_s).json())
 
     @staticmethod
     def pretty_print(*, post: PostModel) -> None:
