@@ -1,9 +1,10 @@
 import json
+from unittest.mock import MagicMock
 
 import pytest
-from pytest_mock import MockerFixture
 
-from project_template.common.config import settings
+from project_template.common.config import SerializerSettings
+from project_template.common.config import Settings
 from project_template.engine import Serializer
 from project_template.models import PostModel
 
@@ -15,12 +16,15 @@ class TestUpdatePost:
 
 
 class TestMakeRequest:
-    def test_builds_a_post_from_the_response(self, mocker: MockerFixture, post: PostModel) -> None:
-        get = mocker.patch("project_template.engine.serializer.requests.get")
-        get.return_value.json.return_value = post.model_dump()
-
+    def test_builds_a_post_from_the_response(self, post_api: MagicMock, post: PostModel) -> None:
         assert Serializer.make_request() == post
-        get.assert_called_once_with(settings.serializer.api_url, timeout=settings.serializer.timeout_s)
+
+    def test_calls_the_configured_api(self, post_api: MagicMock, settings: Settings) -> None:
+        settings.serializer = SerializerSettings(api_url="https://example.com/posts/7", timeout_s=2.5)
+
+        Serializer.make_request()
+
+        post_api.assert_called_once_with("https://example.com/posts/7", timeout=2.5)
 
 
 class TestPrettyPrint:
