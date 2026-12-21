@@ -1,0 +1,35 @@
+bug:
+- head-branch: [bug]
+
+ci:
+- changed-files:
+  - any-glob-to-any-file: [.github/workflows/**, .github/actions/**]
+
+documentation:
+- changed-files:
+  - any-glob-to-any-file: ['**/README.md', AGENTS.md, CLAUDE.md, docs/**]
+
+source:
+- changed-files:
+  - any-glob-to-any-file:
+    - project_template/**
+    - cmd/**
+
+test:
+- changed-files:
+  - any-glob-to-any-file:
+    - tests/**
+    - pytest.ini
+    - .coveragerc
+
+tools:
+- changed-files:
+  - any-glob-to-any-file:
+    - uv.lock
+    - pyproject.toml
+    - mypy.ini
+    - ruff.toml
+    - mise.toml
+    - justfile
+    - justfiles/**
+    - .gitignore

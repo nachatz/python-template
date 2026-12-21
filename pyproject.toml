@@ -1,38 +1,26 @@
-[build-system]
-requires = ["poetry-core>=1.0.0"]
-build-backend = "poetry.core.masonry.api"
+[project]
+name = "project-template"
+version = "0.1.0"
+description = "A starting point for Python projects."
+authors = [{ name = "Nikolas Achatz" }]
+readme = "README.md"
+requires-python = ">=3.15,<3.16"
+dependencies = [
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+    "requests==2.34.2",
+]
 
-# Update according to your use-case
-[tool.poetry]
-name = "project_template"
-version = "2.0.0"
-description = "Template for Python applications"
-authors = ["Nikolas Achatz <nik@example.com>"]
-packages = [{ include = "project_template", from = "src" }]
+[dependency-groups]
+dev = [
+    "mdformat==1.0.0",
+    "mypy==2.4.0",
+    "polyfactory==3.3.0",
+    "pytest==9.1.1",
+    "pytest-cov==7.1.0",
+    "ruff==0.17.1",
+    "types-requests==2.33.0.20261030",
+]
 
-[tool.black]
-target-version = ["py310"]
-line-length = 120
-
-[tool.mypy]
-ignore_missing_imports = true
-disallow_untyped_defs = true
-follow_imports = "skip"
-
-# Add dependencies for production codebase
-[tool.poetry.dependencies]
-python = "^3.10"
-pydantic = "^2.3"
-requests = "^2.31.0"
-setuptools = "^58.0.0" 
-
-[tool.poetry.group.dev.dependencies]
-black = "*"
-coverage = "*"
-mypy = "*"
-pytest = "*"
-pytest-cov = "*"
-pytest-mock = "*"
-prospector = "*"
-types-requests = "*" 
-
+[tool.uv]
+package = false

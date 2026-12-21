@@ -1,0 +1,19 @@
+line-length = 120
+
+[lint]
+# T20: no print().
+extend-select = ["I", "T20"]
+
+[lint.isort]
+force-single-line = true
+section-order = [
+  "future",
+  "standard-library",
+  "third-party",
+  "first-party",
+  "local-folder",
+]
+
+[lint.per-file-ignores]
+# The root conftest re-exports every fixture module in tests/fixtures/.
+"tests/conftest.py" = ["F403"]
