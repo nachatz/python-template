@@ -1,5 +1,5 @@
 [tools]
-python = "3.13"
+python = "3.15"
 just = "latest"
 uv = "0.11"
 yamlfmt = "0.21.0"

@@ -15,7 +15,7 @@ ______________________________________________________________________
 just validate              # format check + mypy --strict + pytest with 100% coverage
 ```
 
-Without [mise](https://mise.jdx.dev/), install Python 3.13, uv, just and yamlfmt yourself, then run `uv sync`.
+Without [mise](https://mise.jdx.dev/), install Python 3.15, uv, just and yamlfmt yourself, then run `uv sync`.
 
 To start a new project from the template:
 
