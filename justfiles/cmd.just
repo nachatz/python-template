@@ -1,5 +1,6 @@
-# The entry points in cmd/: thin scripts over project_template/. They aren't a package, since the standard
-# library has a `cmd` module; PYTHONPATH puts the repo root on the path so they can import the rest.
+# The entry points in cmd/: thin scripts over project_template/, each an `async def main()` run by
+# `asyncio.run(main())` under `if __name__ == "__main__":`. They aren't a package, since the standard library has a
+# `cmd` module; PYTHONPATH puts the repo root on the path so they can import the rest.
 
 set working-directory := ".."
 

@@ -39,7 +39,7 @@ tests/
 ├── conftest.py          re-exports every fixture module in fixtures/
 ├── fixtures/            shared fixtures
 └── unit/                mirrors project_template/
-cmd/                     entry points, one script each, run through just: fetch_post.py (example)
+cmd/                     entry points, one script each: async def main() under if __name__ == "__main__", run through just
 docs/                    ADRs, SOPs and post-mortems, each from its folder's template.md
 justfile                 the commands below; justfiles/ holds one module per part (app, cmd, repo)
 .github/
