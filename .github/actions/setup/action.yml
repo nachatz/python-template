@@ -1,0 +1,20 @@
+name: setup
+description: The pinned tools from mise.toml and the cached virtualenv.
+
+inputs:
+  cache-key:
+    description: Which job's virtualenv cache to use.
+    required: true
+
+runs:
+  using: composite
+  steps:
+  - uses: jdx/mise-action@13abe502c30c1559a5c37dff303831bab82c9402 # v2
+    with:
+      cache: true
+  - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4
+    with:
+      path: .venv
+      key: ${{ runner.os }}-venv-${{ inputs.cache-key }}-${{ hashFiles('uv.lock') }}
+      restore-keys: |-
+        ${{ runner.os }}-venv-${{ inputs.cache-key }}-
