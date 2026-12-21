@@ -1,23 +1,14 @@
 from pydantic import BaseModel
+from pydantic import ConfigDict
+from pydantic.alias_generators import to_camel
 
 
 class PostModel(BaseModel):
-    """
-    Represents a serializable model for a post
+    """A post from the API: reads its camelCase keys (`userId`) into snake_case fields (`user_id`)."""
 
-    Attributes:
-        userId (int): The ID of the user who created the post.
-        id (int): The unique ID of the post.
-        title (str): The title of the post.
-        body (str): The content or body of the post.
+    model_config = ConfigDict(alias_generator=to_camel, validate_by_name=True, validate_by_alias=True)
 
-    Examples:
-        >>> post = PostModel(userId=1, id=2, title="Sample Post", body="This is the post content.")
-        >>> post = PostModel(**requests.get(API_URL, timeout=15).json())
-    """
-
-    # Mixed case used since this is serialized directly from json
-    userId: int
+    user_id: int
     id: int
     title: str
     body: str

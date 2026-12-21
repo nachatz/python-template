@@ -15,7 +15,9 @@ class Serializer:
 
     @classmethod
     def make_request(cls) -> PostModel:
-        return PostModel(**requests.get(settings.serializer.api_url, timeout=settings.serializer.timeout_s).json())
+        return PostModel.model_validate(
+            requests.get(settings.serializer.api_url, timeout=settings.serializer.timeout_s).json()
+        )
 
     @classmethod
     def pretty_print(cls, *, post: PostModel) -> None:

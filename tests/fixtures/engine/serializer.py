@@ -27,7 +27,7 @@ class PostApi:
 
     def get(self, url: str, timeout: float) -> FakeResponse:
         self.calls.append((url, timeout))
-        return FakeResponse(self.post.model_dump())
+        return FakeResponse(self.post.model_dump(by_alias=True))
 
 
 @pytest.fixture
