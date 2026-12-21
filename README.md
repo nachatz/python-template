@@ -53,7 +53,10 @@ tests/
     └── project_template/
         ├── factories/   polyfactory factories, next to models/: factories/post.py builds models/post.py
         ├── common/ · engine/ · models/
-docs/                    ADRs, SOPs and post-mortems, each from its folder's template.md
+docs/
+├── standards/           the rules for working here, one file per task, indexed by AGENTS.md
+└── adrs/ · sops/ · pmrs/  decisions, procedures and post-mortems, each from its folder's template.md
+AGENTS.md                what every contributor and coding agent reads first; CLAUDE.md imports it
 justfile                 the commands below; justfiles/ holds one module per part (app, cmd, repo)
 .github/
 ├── actions/setup/       mise (pinned tools) and a .venv cache keyed on uv.lock
@@ -113,7 +116,8 @@ ______________________________________________________________________
 
 ## Conventions
 
-The full standards for changing this repo, for people and coding agents, are in [`AGENTS.md`](AGENTS.md).
+The full standards for changing this repo, for people and coding agents, start at [`AGENTS.md`](AGENTS.md), which
+points to the file in [`docs/standards/`](docs/standards/) for each kind of task.
 
 | rule | example |
 | --- | --- |

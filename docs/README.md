@@ -1,6 +1,9 @@
 # Docs
 
-Three kinds of document, each in its own folder, each numbered in the order it was written.
+[`standards/`](standards/) holds the rules for working in this repo, one file per kind of task, indexed by
+[`AGENTS.md`](../AGENTS.md).
+
+The rest are records: three kinds of document, each in its own folder, each numbered in the order it was written.
 Start a new one by copying the folder's `template.md` to the next free number.
 
 | folder | what it records | written when |
