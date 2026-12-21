@@ -1,18 +1,19 @@
-install:
-	uv sync --all-extras --dev
+mod app "justfiles/app.just"
+mod repo "justfiles/repo.just"
 
-run:
-	uv run python examples/main.py
+sync:
+    uv sync
 
-fmt:
-	uv run black src tests
+fmt: app::fmt repo::fmt
 
-mypy:
-	uv run mypy src tests
+check: app::check repo::check
 
-check: fmt mypy
-	uv run prospector --profile prospector.yaml
+mypy: app::mypy
 
-validate: check
-	uv run coverage run --source=src -m pytest && \
-	uv run coverage report -m 
+test: app::test
+
+# Coverage runs the whole suite at once, since fail_under = 100 applies to everything.
+cov:
+    uv run pytest --cov --cov-report=term-missing
+
+validate: check mypy cov
