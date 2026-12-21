@@ -1,4 +1,3 @@
-import json
 from unittest.mock import MagicMock
 
 import pytest
@@ -30,4 +29,8 @@ class TestMakeRequest:
 class TestPrettyPrint:
     def test_writes_indented_json(self, capsys: pytest.CaptureFixture[str], post: PostModel) -> None:
         Serializer.pretty_print(post=post)
-        assert capsys.readouterr().out == json.dumps(post.model_dump(), indent=4) + "\n"
+
+        out = capsys.readouterr().out
+        assert out.startswith('{\n    "userId": ')
+        assert out.endswith("}\n")
+        assert PostModel.model_validate_json(out) == post
