@@ -44,7 +44,7 @@ docs/                    ADRs, SOPs and post-mortems, each from its folder's tem
 justfile                 the commands below; justfiles/ holds one module per part (app, cmd, repo)
 .github/
 ├── actions/setup/       mise (pinned tools) and a .venv cache keyed on uv.lock
-├── workflows/           ci.yml (fmt, mypy, test) · repo_*.yml (labeler, stale PRs, PR titles, renovate)
+├── workflows/           fmt.yml · mypy.yml · test.yml · repo_*.yml (labeler, stale PRs, PR titles, renovate)
 ├── labeler.yml          PR labels from changed paths
 └── renovate.json        dependency updates
 pyproject.toml           PEP 621 metadata, exact pins, the dev dependency group
@@ -62,7 +62,7 @@ ______________________________________________________________________
 just sync       # uv sync: runtime and dev dependencies
 just run        # cmd/fetch_post.py: fetch a post, update it, print it
 just fmt        # format and lint with ruff, mdformat and yamlfmt
-just check      # what CI's fmt job runs: format and lint checks, no changes
+just check      # what the fmt workflow runs: format and lint checks, no changes
 just mypy       # mypy --strict over the package, cmd/ and tests
 just test       # pytest
 just cov        # pytest with coverage, fails under 100%
@@ -86,7 +86,7 @@ ______________________________________________________________________
 | --- | --- | --- |
 | Every dependency pinned exactly, plus `uv.lock` | the same versions locally, in CI and in production; Renovate bumps them | [`pyproject.toml`](pyproject.toml), [`.github/renovate.json`](.github/renovate.json) |
 | Tool versions pinned in `mise.toml` | CI installs the same Python, uv, just and yamlfmt through the same file | [`mise.toml`](mise.toml), [`.github/actions/setup/`](.github/actions/setup/) |
-| CI runs the just recipes | a green `just validate` locally means a green CI | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) |
+| CI runs the just recipes | a green `just validate` locally means a green CI | [`.github/workflows/`](.github/workflows/) |
 | mypy `strict`, 100% coverage | untyped or untested code fails the build instead of piling up | [`mypy.ini`](mypy.ini), [`.coveragerc`](.coveragerc) |
 | No `print()` (ruff `T20`) | output goes through logging or an explicit stream | [`ruff.toml`](ruff.toml) |
 | Actions pinned to commit SHAs | a moved tag can't change what CI runs | [`.github/workflows/`](.github/workflows/) |

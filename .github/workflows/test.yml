@@ -1,4 +1,4 @@
-name: ci
+name: test
 
 on:
   push:
@@ -14,24 +14,6 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  fmt:
-    runs-on: ubuntu-latest
-    steps:
-    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
-    - uses: ./.github/actions/setup
-      with:
-        cache-key: fmt
-    - run: just check
-
-  mypy:
-    runs-on: ubuntu-latest
-    steps:
-    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
-    - uses: ./.github/actions/setup
-      with:
-        cache-key: mypy
-    - run: just mypy
-
   test:
     runs-on: ubuntu-latest
     steps:
