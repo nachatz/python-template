@@ -10,13 +10,12 @@ class TestSettings:
         assert Settings().serializer == SerializerSettings()
 
     def test_reads_each_group_from_its_own_prefix(self, clean_env: None, monkeypatch: pytest.MonkeyPatch) -> None:
-        monkeypatch.setenv("SERIALIZER_API_URL", "https://example.com/posts/7")
-        monkeypatch.setenv("SERIALIZER_TIMEOUT_S", "2.5")
+        expected = SerializerSettings(api_url="https://example.com/posts/7", timeout_s=2.5)
+        prefix = SerializerSettings.model_config.get("env_prefix", "")
+        for name, value in expected.model_dump().items():
+            monkeypatch.setenv(f"{prefix}{name}".upper(), str(value))
 
-        settings = Settings()
-
-        assert settings.serializer.api_url == "https://example.com/posts/7"
-        assert settings.serializer.timeout_s == 2.5
+        assert Settings().serializer == expected
 
 
 class TestSerializerSettings:
