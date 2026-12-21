@@ -6,13 +6,13 @@ from tests.unit.project_template.factories.post import PostModelFactory
 
 
 class TestPostModel:
-    def test_reads_the_api_field_names(self) -> None:
+    def test_round_trips_the_api_payload(self) -> None:
         data = PostModelFactory.build().model_dump()
-        post = PostModel.model_validate(data)
-        assert (post.userId, post.id) == (data["userId"], data["id"])
+        assert PostModel.model_validate(data).model_dump() == data
 
-    def test_rejects_a_missing_field(self) -> None:
+    @pytest.mark.parametrize("name", PostModel.model_fields)
+    def test_rejects_a_missing_field(self, name: str) -> None:
         data = PostModelFactory.build().model_dump()
-        del data["body"]
-        with pytest.raises(ValidationError):
+        del data[name]
+        with pytest.raises(ValidationError, match=name):
             PostModel.model_validate(data)

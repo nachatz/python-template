@@ -1,19 +1,23 @@
 import os
 
 import pytest
+from pydantic_settings import BaseSettings
 
 from project_template.common import config
 from project_template.common.config import Settings
 
 __all__ = ["clean_env", "settings"]
 
-# One prefix per settings group in Settings: add a group's prefix here when you add the group.
-ENV_PREFIXES = ("SERIALIZER_",)
+ENV_PREFIXES = tuple(
+    prefix
+    for group in (field.annotation for field in Settings.model_fields.values())
+    if isinstance(group, type) and issubclass(group, BaseSettings)
+    if (prefix := group.model_config.get("env_prefix", ""))
+)
 
 
 @pytest.fixture
 def clean_env(monkeypatch: pytest.MonkeyPatch) -> None:
-    """No settings variables from the shell running the tests: every group starts from its defaults."""
     for name in list(os.environ):
         if name.upper().startswith(ENV_PREFIXES):
             monkeypatch.delenv(name)

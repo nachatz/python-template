@@ -18,7 +18,6 @@ dev = [
     "polyfactory==3.3.0",
     "pytest==9.1.1",
     "pytest-cov==7.1.0",
-    "pytest-mock==3.17.0",
     "ruff==0.17.1",
     "types-requests==2.33.0.20261030",
 ]
