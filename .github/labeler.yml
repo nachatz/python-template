@@ -13,6 +13,7 @@ source:
 - changed-files:
   - any-glob-to-any-file:
     - project_template/**
+    - cmd/**
 
 test:
 - changed-files:

@@ -1,14 +1,18 @@
 mod app "justfiles/app.just"
+mod cmd "justfiles/cmd.just"
 mod repo "justfiles/repo.just"
 
 sync:
     uv sync
 
-fmt: app::fmt repo::fmt
+# Run the example entry point: fetch a post, update it and print it.
+run: cmd::fetch-post
 
-check: app::check repo::check
+fmt: app::fmt cmd::fmt repo::fmt
 
-mypy: app::mypy
+check: app::check cmd::check repo::check
+
+mypy: app::mypy cmd::mypy
 
 test: app::test
 
