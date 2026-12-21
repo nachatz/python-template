@@ -21,7 +21,7 @@ To start a new project from the template:
 
 1. Rename `src/project_template/` and the `name` in [`pyproject.toml`](pyproject.toml).
 2. Replace the example code in `engine/` and `models/`, and its tests in `tests/unit/`.
-3. Set the owner in [`.github/CODEOWNERS`](.github/CODEOWNERS) and the author in `pyproject.toml`.
+3. Change the owner in [`.github/CODEOWNERS`](.github/CODEOWNERS) and the author in `pyproject.toml` to yours.
 4. Add dependencies with `uv add <package> --bounds exact`, and dev tools with `uv add --dev <package> --bounds exact`.
 
 &#160;
