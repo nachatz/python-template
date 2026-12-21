@@ -1,0 +1,2 @@
+# The mdformat and yamlfmt configs require LF; keep it on every OS, whatever core.autocrlf says.
+* text=auto eol=lf
