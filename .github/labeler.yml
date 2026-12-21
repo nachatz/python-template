@@ -7,7 +7,7 @@ ci:
 
 documentation:
 - changed-files:
-  - any-glob-to-any-file: ['**/README.md', docs/**]
+  - any-glob-to-any-file: ['**/README.md', AGENTS.md, CLAUDE.md, docs/**]
 
 source:
 - changed-files:

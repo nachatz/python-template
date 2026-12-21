@@ -113,6 +113,8 @@ ______________________________________________________________________
 
 ## Conventions
 
+The full standards for changing this repo, for people and coding agents, are in [`AGENTS.md`](AGENTS.md).
+
 | rule | example |
 | --- | --- |
 | Tests use plain pytest: `monkeypatch` and small typed fakes, never `MagicMock` or `mocker` | `post_api` in [`tests/fixtures/engine/serializer.py`](tests/fixtures/engine/serializer.py) |
