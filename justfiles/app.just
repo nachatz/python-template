@@ -1,8 +1,8 @@
-# The package in src/ and its tests.
+# The package in project_template/ and its tests.
 
 set working-directory := ".."
 
-paths := "src tests"
+paths := "project_template tests"
 
 fmt:
     uv run ruff format {{ paths }}

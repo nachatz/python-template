@@ -12,7 +12,7 @@ documentation:
 source:
 - changed-files:
   - any-glob-to-any-file:
-    - src/**
+    - project_template/**
 
 test:
 - changed-files:

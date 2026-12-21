@@ -19,7 +19,7 @@ Without [mise](https://mise.jdx.dev/), install Python 3.13, uv, just and yamlfmt
 
 To start a new project from the template:
 
-1. Rename `src/project_template/` and the `name` in [`pyproject.toml`](pyproject.toml).
+1. Rename `project_template/` and the `name` in [`pyproject.toml`](pyproject.toml).
 2. Replace the example code in `engine/` and `models/`, and its tests in `tests/unit/`.
 3. Change the owner in [`.github/CODEOWNERS`](.github/CODEOWNERS) and the author in `pyproject.toml` to yours.
 4. Add dependencies with `uv add <package> --bounds exact`, and dev tools with `uv add --dev <package> --bounds exact`.
@@ -31,13 +31,13 @@ ______________________________________________________________________
 ## Layout
 
 ```
-src/project_template/    the package: run as an app (package = false), src/ on the path for pytest and mypy
+project_template/        the package: run as an app (package = false), imported from the repo root
 ├── engine/              Serializer: fetch a post, update it, print it (example code)
 └── models/              PostModel: a pydantic model (example code)
 tests/
 ├── conftest.py          re-exports every fixture module in fixtures/
 ├── fixtures/            shared fixtures
-└── unit/                mirrors src/
+└── unit/                mirrors project_template/
 docs/                    ADRs, SOPs and post-mortems, each from its folder's template.md
 justfile                 the commands below; justfiles/ holds one module per part (app, repo)
 .github/
@@ -60,14 +60,14 @@ ______________________________________________________________________
 just sync       # uv sync: runtime and dev dependencies
 just fmt        # format and lint with ruff, mdformat and yamlfmt
 just check      # what CI's fmt job runs: format and lint checks, no changes
-just mypy       # mypy --strict over src and tests
+just mypy       # mypy --strict over the package and tests
 just test       # pytest
 just cov        # pytest with coverage, fails under 100%
 just validate   # check + mypy + cov
 just --list --list-submodules   # every recipe, including the per-part ones
 ```
 
-Each part has its own justfile in [`justfiles/`](justfiles/) (`app` for `src/` and `tests/`, `repo` for markdown and
+Each part has its own justfile in [`justfiles/`](justfiles/) (`app` for `project_template/` and `tests/`, `repo` for markdown and
 yaml), and the root `justfile` delegates to them. Run one part on its own with e.g. `just app test`.
 
 PR titles follow [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `chore:`, ...), checked in

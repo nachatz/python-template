@@ -1,6 +1,6 @@
 [run]
 source =
-    src
+    project_template
 
 [report]
 fail_under = 100
