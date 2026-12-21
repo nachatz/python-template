@@ -37,8 +37,9 @@ project_template/        the package: run as an app (package = false), imported 
 └── models/              PostModel: a pydantic model (example code)
 tests/
 ├── conftest.py          re-exports every fixture module in fixtures/
-├── fixtures/            shared fixtures
+├── fixtures/            shared fixtures, built from the factories
 └── unit/                mirrors project_template/
+    └── .../factories/   polyfactory factories, next to each models/ they build (factories/post.py → models/post.py)
 cmd/                     entry points, one script each: async def main() under if __name__ == "__main__", run through just
 docs/                    ADRs, SOPs and post-mortems, each from its folder's template.md
 justfile                 the commands below; justfiles/ holds one module per part (app, cmd, repo)
